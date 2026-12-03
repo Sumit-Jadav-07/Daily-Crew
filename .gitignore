@@ -1,0 +1,28 @@
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Node (Part C frontend)
+node_modules/
+dist/
+
+# Java (Part C backend)
+target/
+*.class
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Ad-hoc logs (logs/calls.jsonl is kept on purpose — it is evidence)
+*.log

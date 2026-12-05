@@ -1,0 +1,29 @@
+ticket_id,customer_phone,created_at,channel,message,status
+T501,9876500011,2026-11-26T11:00:00,whatsapp,"where is my order??",open
+T502,9876500033,2026-11-26T12:30:00,email,"I never got my coffee, refund please",open
+T526,6834950052,2026-10-06T20:26:00,instagram,"Refund received, thank you",closed
+T515,6834950052,2026-10-09T02:26:00,chat,"Order still not delivered, it has been over a week",open
+T522,6481783485,2026-10-24T18:49:00,email,"Refund received, thank you",closed
+T521,8374167487,2026-11-04T12:47:00,whatsapp,"Thanks, got it",closed
+T516,9133514295,2026-11-08T14:44:00,instagram,"Only 1 bottle came in the 6-pack, order says delivered",open
+T520,7711465485,2026-11-13T17:36:00,email,"Order is packed since last week, please ship it",open
+T509,6498900788,2026-11-21T04:17:00,whatsapp,App says delivered but nothing arrived at my flat,open
+T517,6464421337,2026-11-24T14:46:00,whatsapp,"Courier says address not found, please check the pincode",open
+T528,7899625431,2026-11-24T18:59:00,email,"Wrong pincode, corrected now",closed
+T512,8383620699,2026-11-24T21:57:00,whatsapp,App says delivered but nothing arrived at my flat,open
+T508,6498900788,2026-11-25T00:17:00,whatsapp,Can you tell me when my order will reach Pune?,open
+T513,8383620699,2026-11-25T07:57:00,whatsapp,App says delivered but nothing arrived at my flat,open
+T525,8383620699,2026-11-26T02:57:00,instagram,"Wrong pincode, corrected now",closed
+T503,9876500011,2026-11-26T12:05:00,instagram,Can you tell me when my order will reach Pune?,open
+T514,8383620699,2026-11-28T00:57:00,chat,"Only 1 bottle came in the 6-pack, order says delivered",open
+T524,9876500011,2026-11-28T11:05:00,chat,"Thanks, got it",closed
+T507,6141790940,2026-11-29T17:01:00,chat,"I want a refund, the coffee never arrived",open
+T523,7430092568,2026-11-30T10:51:00,instagram,"Please ignore, my neighbour had it",closed
+T511,9672695052,2026-12-01T03:54:00,instagram,App says delivered but nothing arrived at my flat,open
+T518,9877669027,2026-12-01T10:35:00,chat,"Order is packed since last week, please ship it",open
+T510,9672695052,2026-12-01T21:54:00,instagram,mera order kahan hai? 5 din ho gaye,open
+T506,6141790940,2026-12-02T03:01:00,whatsapp,where is my order??,open
+T505,9548440129,2026-12-02T11:40:00,email,"I want a refund, the coffee never arrived",open
+T504,9548440129,2026-12-03T18:40:00,email,"Need this before Saturday, is that possible?",open
+T527,7032640081,2026-12-04T22:03:00,whatsapp,"Wrong pincode, corrected now",closed
+T519,8521911234,2026-12-04T23:03:00,whatsapp,"paise wapas chahiye, order nahi aaya",open

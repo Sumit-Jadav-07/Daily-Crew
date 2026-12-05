@@ -48,15 +48,23 @@ def check() -> int:
     problems = 0
 
     env_file = llm.REPO_ROOT / ".env"
-    key_present = bool(os.getenv("OPENROUTER_API_KEY", "").strip())
+    key_present = bool(os.getenv(llm.API_KEY_ENV, "").strip())
     print(f".env file   : {'found' if env_file.exists() else 'MISSING'}")
     print(f"api key     : {'found' if key_present else 'MISSING'}")
     if not env_file.exists() or not key_present:
         problems += 1
 
     kb_count = _count_kb()
-    print(f"kb entries  : {kb_count} (expected 17)")
-    if kb_count != 17:
+    print(f"kb entries  : {kb_count} (expected 18)")
+    if kb_count != 18:
+        problems += 1
+
+    utf8_ok = bool(sys.flags.utf8_mode) or os.name != "nt"
+    print(f"utf-8 mode  : {'on' if utf8_ok else 'OFF'}")
+    if not utf8_ok:
+        print("              Windows: run  $env:PYTHONUTF8 = \"1\"  before baseline.py.")
+        print("              The starter code opens its output with the locale encoding (cp1252),")
+        print("              so any non-ASCII character in an answer crashes the write")
         problems += 1
 
     question_count = _count_questions()
@@ -64,7 +72,7 @@ def check() -> int:
     if question_count != 15:
         problems += 1
 
-    print("catalogue   : fetching OpenRouter model list ...")
+    print(f"catalogue   : fetching {llm.PROVIDER_NAME} model list ...")
     try:
         models = _fetch_models()
     except Exception as exc:  # noqa: BLE001 - report the network problem plainly

@@ -1,0 +1,8 @@
+order_id,customer_phone,customer_name,created_at,status,courier,awb,pincode,items,total
+DB90001,9876500011,Asha R,2026-11-20T10:12:00,shipped,Delhivery,DL883201,560034,"Cold Brew 6-pack x1",540
+DB90002,9876500011,Asha R,2026-11-25T09:05:00,packed,,,560034,"Instant Coffee x3",747
+DB90003,9876500011,Asha R,2026-12-03T18:00:00,delivered,BlueDart,BD772110,560034,"Beans 250g x2",798
+DB90004,9876500022,Rohit K,2026-11-30T14:40:00,returned,Delhivery,DL883355,400050,"Cold Brew 6-pack x1",540
+DB90005,9876500033,Meera S,2026-11-10T09:00:00,shipped,Delhivery,DL883400,110017,"Beans 250g x1",399
+DB90006,9876500044,Imran S,2026-12-04T08:00:00,shipped,Ekart,EK514504,600001,"Instant Coffee x1",249
+DB90007,9876500055,Nisha P,2026-11-01T08:00:00,delivered,DTDC,DT162436,482001,"Beans 250g x2",798

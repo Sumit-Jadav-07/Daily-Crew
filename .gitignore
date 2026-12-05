@@ -18,6 +18,13 @@ dist/
 target/
 *.class
 
+# Part C: the SQLite file is rebuilt from the CSVs on boot, so it is derived
+# state, not evidence. Committing it would let a stale database hide a seed bug.
+part-c-order-tool/data/*.db
+part-c-order-tool/data/*.db-journal
+part-c-order-tool/data/*.db-wal
+part-c-order-tool/data/*.db-shm
+
 # IDE / OS
 .idea/
 .vscode/
@@ -26,3 +33,10 @@ Thumbs.db
 
 # Ad-hoc logs (logs/calls.jsonl is kept on purpose — it is evidence)
 *.log
+
+# Answer cache. Derived state, not evidence: it is rebuilt by running
+# improved.py, and committing it would make a "first" run look free.
+part-b-brew-buddy/cache/
+
+# Personal notes. Not part of the submission; AI_NOTES.md is the deliverable.
+PERSONAL_AI_NOTES.md

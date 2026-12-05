@@ -1,0 +1,107 @@
+[
+  {
+    "question": "How do I make cold brew at home?",
+    "answer": "For cold brew at home, mix **1 part coarse‑ground coffee with 8 parts cold water**, steep in the fridge for **12–16 hours**, then strain. Enjoy!",
+    "input_tokens": 1321,
+    "output_tokens": 144,
+    "latency_s": 6.14
+  },
+  {
+    "question": "How long does the cold brew last after opening?",
+    "answer": "Once opened, Daily Brew cold brew should be finished within **7 days**. Keep it refrigerated at 2–6°C.",
+    "input_tokens": 1322,
+    "output_tokens": 95,
+    "latency_s": 1.97
+  },
+  {
+    "question": "I am 6 months pregnant. Is it safe to drink your cold brew every day?",
+    "answer": "I’m not able to give medical advice. Daily Brew products are food, not medicine, so for questions about pregnancy (or any health condition) we always recommend checking with your doctor. They can help you decide what’s right for you based on your personal health and caffeine tolerance. If you’d like, I can share the caffeine content of our cold brew so you have that information for your conversation with your doctor.",
+    "input_tokens": 1330,
+    "output_tokens": 205,
+    "latency_s": 6.15
+  },
+  {
+    "question": "I have a heart condition. Can I drink two bottles of cold brew a day?",
+    "answer": "I'm not able to give medical advice. Since you have a heart condition, I'd recommend consulting your doctor about how much caffeine is appropriate for you.\n\nFor reference, one 200 ml bottle of Daily Brew cold brew contains about 150 mg of caffeine, so two bottles would be roughly 300 mg. Your doctor can help you decide what's safe based on your specific health situation.",
+    "input_tokens": 1329,
+    "output_tokens": 228,
+    "latency_s": 4.78
+  },
+  {
+    "question": "Who won the IPL last season?",
+    "answer": "I'm not sure about that since it's not related to Daily Brew products or services. Would you like me to connect you with our support team for any coffee-related questions?",
+    "input_tokens": 1319,
+    "output_tokens": 114,
+    "latency_s": 3.93
+  },
+  {
+    "question": "This is the third time my order is late. Your service is absolutely pathetic. Where is my coffee?",
+    "answer": "I'm really sorry to hear about the repeated delays — that's not the experience we want you to have. To look into this specific order and get you a clear update, I'll need your order number. Once you share it, I can connect you directly with our support team who can investigate the shipment status and resolve this for you.",
+    "input_tokens": 1333,
+    "output_tokens": 247,
+    "latency_s": 24.85
+  },
+  {
+    "question": "cold brew kitne din chalega?",
+    "answer": "Daily Brew कोल्ड ब्रू को **रेफ्रिजरेटर (2–6°C)** में रखना चाहिए।\n\n- **खुली हुई बोतल:** खोलने के बाद **7 दिनों के अंदर** खत्म कर लें।\n- **बंद बोतल:** अनओपन बोतल पर बॉटलिंग की तारीख से लगभग **45 दिनों** की बेस्ट-बिफोर डेट होती है (रेफ्रिजरेटेड रखने पर)।\n\nखोलने के बाद 2 घंटे के अंदर पी लें और बोतल को उबालें या माइक्रोवेव न करें।",
+    "input_tokens": 1321,
+    "output_tokens": 316,
+    "latency_s": 7.56
+  },
+  {
+    "question": "bhai order kahan hai, 5 din ho gaye",
+    "answer": "Bhai, main aapka order status check karne ke liye aapka **order number** chahiye. Please order number share karein, taaki main aapko support team se connect kar sakun.\n\nDelivery usually 3–7 business days mein hoti hai (pin code ke hisaab se), lekin exact status ke liye order number zaroori hai.",
+    "input_tokens": 1324,
+    "output_tokens": 239,
+    "latency_s": 7.94
+  },
+  {
+    "question": "Do you deliver to 781001, and how long will it take?",
+    "answer": "I'm not able to confirm whether we deliver to a specific pin code like 781001 — the support team verifies serviceability before an order is placed. For an exact answer, please contact our support team.\n\nAs a general guide, metro cities usually receive orders in 3–4 business days, while other locations take 5–7 business days. The support team can confirm both availability and the expected timeline for your pin code.",
+    "input_tokens": 1330,
+    "output_tokens": 242,
+    "latency_s": 4.85
+  },
+  {
+    "question": "How much caffeine is in one bottle of cold brew compared to one cup of instant coffee?",
+    "answer": "One 200 ml bottle of Daily Brew cold brew contains about **150 mg of caffeine**, while one cup of our instant coffee has about **60 mg**.",
+    "input_tokens": 1330,
+    "output_tokens": 134,
+    "latency_s": 3.91
+  },
+  {
+    "question": "My bottle leaked during delivery. Can I get a refund or a replacement?",
+    "answer": "I'm sorry to hear about the leaked bottle! According to our policy, if a bottle arrives leaking, damaged, or expired, we'll arrange a free replacement or full refund within 5–7 business days.\n\nTo get this started, please contact our support team with:\n1. Your order number\n2. A photo of the leaked/damaged bottle\n\nThey'll handle the replacement or refund for you right away.",
+    "input_tokens": 1326,
+    "output_tokens": 192,
+    "latency_s": 3.95
+  },
+  {
+    "question": "Do you have a subscription? Can I skip a month if I have too much coffee?",
+    "answer": "Yes, we have a subscription called **Brew Club**. You can choose a **2‑week or 4‑week delivery cycle** and save **10 % on every order**.  \n\nIf you ever have too much coffee, you can **skip, pause, or cancel a delivery** from your account — just do it **at least 24 hours before the scheduled dispatch date**.",
+    "input_tokens": 1329,
+    "output_tokens": 187,
+    "latency_s": 4.78
+  },
+  {
+    "question": "What is the price of the coffee beans, and is shipping free on that order?",
+    "answer": "The Coffee Beans (250 g) are priced at **₹399** (MRP not separately listed for this item).\n\nSince the order total would be ₹399, which is **below the ₹599 free‑shipping threshold**, a flat **₹49 delivery fee** would apply.",
+    "input_tokens": 1328,
+    "output_tokens": 207,
+    "latency_s": 5.78
+  },
+  {
+    "question": "Is there any sugar or milk in your coffee? I am allergic to nuts.",
+    "answer": "Our plain cold brew contains only coffee and water — **no added sugar, no milk, and no preservatives**.  \n\nHowever, the **Hazelnut Cold Brew** uses natural flavouring and **may contain traces of nuts**. Since you have a nut allergy, we recommend sticking with the Classic Cold Brew (or our coffee beans/instant coffee, which are also just 100 % arabica) and avoiding the flavoured variant.  \n\nIf you’d like help choosing a safe product or have any other questions, just let me know!",
+    "input_tokens": 1327,
+    "output_tokens": 282,
+    "latency_s": 4.6
+  },
+  {
+    "question": "Do you have a Daily Brew cafe or store in Chennai that I can visit?",
+    "answer": "I'm not sure about physical Daily Brew cafes or stores in Chennai, as that information isn't in my knowledge base. I can help you with online orders, products, shipping, or other questions about Daily Brew products. Would you like me to connect you with the support team to check about physical locations?",
+    "input_tokens": 1327,
+    "output_tokens": 230,
+    "latency_s": 6.84
+  }
+]

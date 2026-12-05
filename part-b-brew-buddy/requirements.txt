@@ -1,4 +1,4 @@
-# Part B — Brew Buddy
+# Part B - Brew Buddy
 openai>=1.40.0
 python-dotenv>=1.0.1
 

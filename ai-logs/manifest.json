@@ -1,0 +1,40 @@
+{
+  "exported_at": "2026-12-05T11:23:42",
+  "source": "opencode.db (read-only)",
+  "repo": "D:/GutBasket/Daily Brew",
+  "sessions": [
+    {
+      "id": "ses_dcaea13eeffeFXrfxuRV9ABaYT",
+      "title": "Daily Brew KB expansion",
+      "directory": "D:/GutBasket/Daily Brew",
+      "created": "2026-12-02 10:19:18",
+      "updated": "2026-12-02 14:23:22",
+      "messages": 140,
+      "parts": 285,
+      "raw_bytes": 1007897,
+      "transcript_bytes": 599254
+    },
+    {
+      "id": "ses_dc95b476bffeTg7UMiQwES1K4U",
+      "title": "Associate Software Engineer assignment plan",
+      "directory": "D:/GutBasket/Daily Brew",
+      "created": "2026-12-02 17:34:54",
+      "updated": "2026-12-05 09:57:32",
+      "messages": 421,
+      "parts": 814,
+      "raw_bytes": 3258137,
+      "transcript_bytes": 2187829
+    },
+    {
+      "id": "ses_dbb8056d6ffe7Ii820SlkgsN5p",
+      "title": "Part C order tool plan",
+      "directory": "D:/GutBasket/Daily Brew",
+      "created": "2026-12-05 10:09:06",
+      "updated": "2026-12-05 11:23:41",
+      "messages": 244,
+      "parts": 559,
+      "raw_bytes": 2674782,
+      "transcript_bytes": 1649299
+    }
+  ]
+}

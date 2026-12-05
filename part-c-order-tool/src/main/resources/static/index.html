@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Daily Brew — Order Support</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div class="wrap">
+        <h1>Daily Brew <span>Order Support</span></h1>
+        <p class="tagline">Find a customer, work the open-ticket queue, watch the two flags.</p>
+    </div>
+</header>
+
+<main class="wrap">
+
+    <section class="card search" aria-labelledby="search-h">
+        <h2 id="search-h">Find a customer</h2>
+        <form id="search-form" autocomplete="off">
+            <label class="sr-only" for="q">Phone number, order ID or AWB</label>
+            <input id="q" name="q" type="search" spellcheck="false" autofocus
+                   placeholder="98765 00011 &middot; DB10231 &middot; DL883201">
+            <button type="submit">Search</button>
+        </form>
+        <p class="hint">
+            Phone accepts <code>+91</code>, spaces, dashes and a leading <code>0</code>.
+            Order IDs and AWBs are case-insensitive.
+        </p>
+        <div id="search-result" aria-live="polite"></div>
+    </section>
+
+    <section class="flags" aria-labelledby="flags-h">
+        <h2 id="flags-h" class="section-title">Flags</h2>
+        <div class="flag-grid">
+            <div class="card flag-card flag-red">
+                <div class="flag-head">
+                    <h3>Shipped, not delivered</h3>
+                    <span class="count" id="late-count">&ndash;</span>
+                </div>
+                <p class="flag-note" id="late-note">
+                    Orders still marked <em>shipped</em> more than 7 days after they were created.
+                </p>
+                <div id="late-list" class="scroll-box" aria-live="polite"></div>
+            </div>
+
+            <div class="card flag-card flag-amber">
+                <div class="flag-head">
+                    <h3>Repeat tickets</h3>
+                    <span class="count" id="multi-count">&ndash;</span>
+                </div>
+                <p class="flag-note">Customers with more than one open ticket.</p>
+                <div id="multi-list" class="scroll-box" aria-live="polite"></div>
+            </div>
+        </div>
+        <p class="footnote">
+            The 7-day age is calculated from <code>created_at</code>, because the order export has no
+            <code>shipped_at</code> column. Read it as &ldquo;days since the order was created&rdquo;,
+            not as an exact courier timestamp.
+        </p>
+    </section>
+
+    <section class="card tickets" aria-labelledby="tickets-h">
+        <div class="section-head">
+            <h2 id="tickets-h">
+                Open tickets <span class="pill pill-muted" id="ticket-count">&ndash;</span>
+            </h2>
+            <p class="hint">Oldest first. The reply is a starting draft &mdash; edit it before sending.</p>
+        </div>
+        <div id="ticket-list" class="ticket-list" aria-live="polite"></div>
+    </section>
+
+</main>
+
+<footer class="wrap footer">
+    Daily Brew internal tool &middot; seeded from <code>data/orders.csv</code> and
+    <code>data/tickets.csv</code>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

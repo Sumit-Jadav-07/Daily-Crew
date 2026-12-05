@@ -1,0 +1,6 @@
+ticket_id,customer_phone,created_at,channel,message,status
+T9001,9876500011,2026-11-26T11:00:00,whatsapp,"where is my order??",open
+T9002,9876500011,2026-11-27T09:00:00,email,"still waiting",open
+T9003,9876500022,2026-12-01T10:00:00,chat,"refund please",open
+T9004,9876500033,2026-11-15T10:00:00,email,"AWB not updating",closed
+T9005,9876500033,2026-11-16T10:00:00,whatsapp,"any update?",open

@@ -1,4 +1,4 @@
-"""Single OpenRouter client for Brew Buddy.
+"""Single provider client for Brew Buddy.
 
 Both baseline.py and improved.py call this module, so the model and the
 generation settings cannot drift apart between the two runs. That is the
@@ -28,8 +28,18 @@ from dotenv import load_dotenv
 # Frozen configuration — the single source of truth.
 # --------------------------------------------------------------------------
 
-BASE_URL = "https://openrouter.ai/api/v1"
-MODEL = "nvidia/nemotron-3-ultra-550b-a55b:free"
+BASE_URL = "https://integrate.api.nvidia.com/v1"
+MODEL = "nvidia/nemotron-3-ultra-550b-a55b"
+PROVIDER_NAME = "NVIDIA"
+API_KEY_ENV = "NVIDIA_API_KEY"
+
+# Why this host and not OpenRouter: OpenRouter serves the *same* model slug but
+# caps free requests at 50/day, which killed a run mid-way through. NVIDIA is
+# the model's own publisher and serves it without a daily cap. This is the same
+# model, not a substitute — verified by identical prompt_tokens on the same
+# prompt (Q03 313, Q06 329, Q14 317 on both hosts). Any change to BASE_URL or
+# MODEL invalidates the resume check, which is intended: results from two
+# configurations must never be mixed into one file.
 
 TEMPERATURE = 0.0
 TOP_P = 1.0
@@ -136,19 +146,27 @@ def _get_client():
             "The 'openai' package is not installed. Run: pip install -r requirements.txt"
         ) from exc
 
-    api_key = os.getenv("OPENROUTER_API_KEY", "").strip()
+    api_key = os.getenv(API_KEY_ENV, "").strip()
     if not api_key:
         raise LLMConfigError(
-            "OPENROUTER_API_KEY is not set. Copy .env.example to .env at the repo root "
+            f"{API_KEY_ENV} is not set. Copy .env.example to .env at the repo root "
             "and add your key."
         )
+
+    # The Referer/X-Title headers are OpenRouter attribution. Other providers
+    # ignore them, but sending them to a host that never asked for them is noise.
+    headers = (
+        {"HTTP-Referer": APP_URL, "X-Title": APP_TITLE}
+        if "openrouter" in BASE_URL
+        else {}
+    )
 
     _client = OpenAI(
         base_url=BASE_URL,
         api_key=api_key,
         timeout=TIMEOUT_S,
         max_retries=0,  # retries are handled below so they can be logged
-        default_headers={"HTTP-Referer": APP_URL, "X-Title": APP_TITLE},
+        default_headers=headers,
     )
     return _client
 
@@ -196,6 +214,17 @@ def _is_transient(exc: Exception) -> bool:
             openai.InternalServerError,
         ),
     )
+
+
+def _is_daily_quota(exc: Exception) -> bool:
+    """A per-day cap cannot recover inside a retry loop.
+
+    OpenRouter returns 429 for both "slow down" and "you have used today's free
+    requests". The first is worth retrying in seconds; the second will still be
+    true tomorrow. Retrying it just burns the wall clock and fills the log.
+    """
+    text = str(exc).lower()
+    return "per-day" in text or "per day" in text or "daily limit" in text
 
 
 def _retry_after(exc: Exception) -> float | None:
@@ -265,21 +294,33 @@ def complete(system: str, user: str) -> LLMResult:
             if status in FATAL_STATUS:
                 if status == 401:
                     raise LLMConfigError(
-                        "OpenRouter rejected the API key (401). Check OPENROUTER_API_KEY in .env."
+                        f"{PROVIDER_NAME} rejected the API key (401). "
+                        f"Check {API_KEY_ENV} in .env."
                     ) from exc
                 raise LLMConfigError(
-                    "OpenRouter reports no credits on this account (402)."
+                    f"{PROVIDER_NAME} reports no credits on this account (402)."
                 ) from exc
 
             if status == 404:
                 raise LLMConfigError(
-                    f"Model '{MODEL}' was not found (404). Run 'python llm.py --check' "
-                    "to confirm the slug is still listed on OpenRouter."
+                    f"Model '{MODEL}' was not found on {PROVIDER_NAME} (404). "
+                    "Run 'python preflight.py --check' to confirm the slug is still served."
                 ) from exc
 
             if status == 403:
                 # Content moderation or a provider block: this question is done, the run is not.
                 raise LLMError("Request was blocked (403).", status_code=403) from exc
+
+            if status == 429 and _is_daily_quota(exc):
+                # Run-stopping, not retryable: every remaining question would fail the same way.
+                # The old wording claimed "no results file was written", which was true only
+                # for baseline.py. improved.py saves each answer as it completes, so that
+                # sentence would have told the reader their finished work was gone.
+                raise LLMConfigError(
+                    f"{PROVIDER_NAME} reports the daily request quota is exhausted (429). "
+                    "Retrying cannot fix it. Answers already completed are saved; re-running "
+                    "resumes from them instead of starting over."
+                ) from exc
 
             retryable = status in RETRYABLE_STATUS if status else _is_transient(exc)
             if not retryable:

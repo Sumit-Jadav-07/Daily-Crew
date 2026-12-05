@@ -8,8 +8,8 @@ This file tells any AI coding tool (Claude Code, Codex, Cursor, OpenCode) how to
 
 A take-home assignment for a Tech Intern role. It uses a fictional D2C coffee brand, **Daily Brew**.
 
-- **Part B (mandatory, in progress):** make the "Brew Buddy" support assistant cheaper without making answers worse, and prove it with numbers.
-- **Part C (not started):** an internal "Where is my order?" tool for the support team.
+- **Part B (mandatory, done):** make the "Brew Buddy" support assistant cheaper without making answers worse, and prove it with numbers.
+- **Part C (done):** an internal "Where is my order?" tool for the support team.
 
 The assignment PDF is in the repo root. `PLAN.md` holds the agreed architecture. If this file and `PLAN.md` disagree, ask before coding.
 
@@ -17,7 +17,12 @@ The assignment PDF is in the repo root. `PLAN.md` holds the agreed architecture.
 
 ## 2. Current phase
 
-**Part B only.** Do not create, scaffold or modify anything under `part-c-order-tool/` until the user says Part C has started.
+**Part C is complete.** Part B is frozen: `baseline.py` is untouched, the runs
+are archived, `report.py` builds the table. Part C is written up in
+`part-c-order-tool/README.md`. The raw session logs are in `ai-logs/` (see its
+README); what remains is the walkthrough video. Re-run
+`python ai-logs/export_sessions.py` after the video so the Part C snapshot is
+complete. Do not change Part B files.
 
 Work in small steps. Finish one step, explain it, then wait.
 
@@ -33,11 +38,11 @@ part-b-brew-buddy/
   eval/                 questions.txt, expected.md, scores.csv
   baseline.py           given starter code
   improved.py           our cheaper version
-  llm.py                single OpenRouter client
+  llm.py                single OpenAI-compatible client (NVIDIA)
   preflight.py          setup checks and one-request smoke test
   retriever.py          BM25 + Hinglish aliases
   report.py             builds the comparison table
-part-c-order-tool/      not started
+part-c-order-tool/      done — Java 21 + Spring Boot + SQLite + static HTML/CSS/JS
 ```
 
 ---
@@ -53,6 +58,7 @@ part-c-order-tool/      not started
 7. **Never fabricate results, scores or AI notes.** Every number in the README must come from a real run in this repo.
 8. **Do not add dependencies** without asking. The list in `PLAN.md` §6 is the approved set.
 9. **Do not delete or rewrite user files** that are not part of the current step.
+10. **The KB is part of the measurement.** Any change to `kb/` after a baseline run invalidates that run: token counts and every BM25 score depend on the exact set of entries. Re-run the baseline after any KB change, and say in the README which KB version each result was measured on.
 
 ---
 
@@ -72,6 +78,7 @@ part-c-order-tool/      not started
 - Type hints on public functions. Short docstrings that say *why*, not *what*.
 - No classes where a function will do.
 - Keep modules to one responsibility. Size is a symptom, not the rule: `llm.py` is long because retries, throttling, usage validation and call logging all belong to the provider boundary.
+- **Windows encoding rule:** the frozen `baseline.py` opens its output with the locale encoding (cp1252), so it must run with `PYTHONUTF8=1`. Our own scripts always pass `encoding="utf-8"` explicitly and do not depend on the flag.
 
 ### Results files
 - `results_baseline.json` is written by the untouched starter code, so it keeps exactly the fields that code produces: `question`, `answer`, `input_tokens`, `output_tokens`, `latency_s`. Do not change this shape.
@@ -82,29 +89,44 @@ part-c-order-tool/      not started
 ### Prompts
 - The safety policy (never give medical advice; if it is not in the KB, say you are not sure and offer support) lives in the **system prompt**, not in the KB.
 - The baseline and the improved version may differ in *what they retrieve*, never in *how they generate*.
+- **Recorded exception, 2026-12-04.** `improved.py` carries two extra system-prompt rules the baseline does not have: a severe allergy must be referred to a doctor, and the reply must stay in the customer's language and script. This was a deliberate choice over editing `kb-017`, which is frozen so the comparison holds. Consequence: any quality change those two rules cause is a **prompt** win, not a retrieval win, and the README has to attribute it that way.
 
 ---
 
-## 6. Part C conventions (not started — for reference only)
+## 6. Part C conventions
 
-- Java 21, Spring Boot 3.4+, Maven wrapper.
-- Package root: `com.dailybrew.ordertool`. Layers: `domain`, `repository`, `service`, `web`, `config`.
+### Stack
+- Java 21, Spring Boot 3.5+, Maven. Package root `com.dailybrew.ordertool`.
+- Layers: `domain`, `repository`, `service`, `web`, `config`, `seed`.
+- **SQLite**, not Postgres. No Docker, no `docker-compose.yml`.
+- **`JdbcTemplate`, not JPA.** Hibernate needs a community SQLite dialect and `ddl-auto=validate` is unreliable on SQLite. `schema.sql` owns the schema and runs on boot; `ddl-auto` is never set.
+- **Static HTML/CSS/JS in `src/main/resources/static/`.** No React, no npm, no build step, no router, no UI library. `fetch` only.
 - DTOs are `record`s. No Lombok.
-- `schema.sql` owns the schema; entities use `ddl-auto=validate`.
-- `order_id`, `customer_phone`, `pincode`, `awb` are `varchar`, never numeric.
-- Frontend: React + Vite + TypeScript, `fetch` only, no router, no UI library.
-- CSV files keep the assignment's original columns exactly.
+
+### Data and schema
+- `schema.sql` owns the schema. Tables are `orders` and `tickets`.
+- `order_id`, `customer_phone`, `pincode`, `awb` are `TEXT`, never numeric: phones like `9876500011` overflow `int32`, AWBs are alphanumeric, pincodes are identifiers.
+- CSV files keep the assignment's original columns exactly: 10 order columns, 6 ticket columns.
+- `data/given/*.csv` are the assignment's 4 orders and 2 tickets, **verbatim**. Never edit them.
+- `data/orders.csv` and `data/tickets.csv` are generated by `seed.py` from a fixed seed and a fixed anchor date. Same input, same output. Never hand-edit a generated row.
+- `created_at` is the proxy for "shipped at" because the CSV has no `shipped_at`. Say so wherever the 7-day flag is explained.
+- `python validate.py` must pass before the app is run or any number is written down.
+
+### Part C Python tooling
+- Standard library only. `encoding="utf-8"` passed explicitly, per §5.
+- `seed.py` is idempotent: it rewrites the generated CSVs and never appends to them.
 
 ---
 
 ## 7. Commands
 
-Run from `part-b-brew-buddy/` — the starter code reads `kb/*` and `eval/questions.txt` relative to the working directory.
+Part B, run from `part-b-brew-buddy/` — the starter code reads `kb/*` and `eval/questions.txt` relative to the working directory.
 
 ```
 python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
+$env:PYTHONUTF8 = "1"
 python preflight.py --check
 python preflight.py --smoke
 python baseline.py
@@ -112,7 +134,26 @@ python improved.py
 python report.py
 ```
 
-Part C commands are added when that work starts.
+Part C, run from `part-c-order-tool/`:
+
+```
+python seed.py          # writes data/orders.csv and data/tickets.csv
+python validate.py      # checks the generated data, exits non-zero on failure
+mvn spring-boot:run     # http://localhost:8080
+mvn test                # JUnit
+python bench.py         # 1 lakh row timing for the README answer
+```
+
+`mvn` may be replaced with `.\mvnw.cmd` (or `./mvnw`) — the wrapper is committed, so a clean
+checkout does not need Maven installed.
+
+Two things that bite:
+
+- The `data/` directory must exist before the app starts, because SQLite creates the file but
+  not its parent directory. It does, as long as the CSVs are there.
+- `schema.sql` only uses `CREATE ... IF NOT EXISTS`, so it never migrates an existing file.
+  After editing `schema.sql`, delete `data/dailybrew.db`. For tests, `mvn clean` removes the
+  test databases under `target/`.
 
 ---
 

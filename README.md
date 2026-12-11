@@ -263,9 +263,13 @@ which is why the next step at that size is pagination, not another index.
 ```powershell
 cd part-c-order-tool
 python seed.py
-python validate.py
-.\mvnw.cmd spring-boot:run     # http://localhost:8080
+python validate.py             # always prints the 2026-12-05 snapshot
+.\mvnw.cmd spring-boot:run "-Dspring-boot.run.arguments=--dailybrew.now=2026-12-05T00:00:00"
 ```
+
+That `dailybrew.now` pin is what makes the page show the 108 / 6 quoted above.
+Without it the app uses the real clock and the late count grows daily, which is
+correct but no longer matches the snapshot.
 
 Endpoints: `GET /api/search?q=`, `GET /api/tickets/open`, `GET /api/flags`.
 Design, API shapes, the full 1-lakh table and the limitations are in

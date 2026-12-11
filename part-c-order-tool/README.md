@@ -228,10 +228,12 @@ invented. Editing is client-side only; nothing is persisted, and there is no
    tickets.
 
 As of **2026-12-05**: **108** late shipments and **6** customers with more than
-one open ticket. `python validate.py` and `GET /api/flags` print the same
-numbers, because the validator and `ShipmentAge` now share one definition
-(an earlier validator used `(anchor - created).days > 7`, which means 8 full
-days and reported 79 — the one-day gap was 29 shipped orders).
+one open ticket. `python validate.py` and `GET /api/flags` agree on those numbers,
+because the validator and `ShipmentAge` now share one definition (an earlier
+validator used `(anchor - created).days > 7`, which means 8 full days and
+reported 79 — the one-day gap was 29 shipped orders). They only agree on the
+anchor date: the validator is pinned to 2026-12-05, while the app uses the real
+clock unless `dailybrew.now` is set (see below).
 
 `created_at` is the proxy for "shipped at": the CSV has no `shipped_at` column.
 Both the flag and the "Shipped N days ago" badge measure from the order's
@@ -365,7 +367,10 @@ controller, real service, real SQLite, real JSON. Test databases live under
   export. The 7-day flag, the "Shipped N days ago" badge and the late apology all
   use it. A real courier feed would replace one method (`ShipmentAge`).
 - **The numbers are dated.** 108 late / 6 repeat is the state on 2026-12-05. The
-  clock moves; re-run `python validate.py` or `GET /api/flags` for today.
+  clock moves, so `GET /api/flags` counts more every day. `validate.py` is pinned
+  to the anchor and always prints 108. To show 108 in the UI, pin the app with
+  `--dailybrew.now=2026-12-05T00:00:00`; without the pin you are seeing today's
+  count, which is a different (also correct) number.
 - **The draft is about the latest order, and the message may be about another
   one.** Ticket T511 says "App says delivered but nothing arrived at my flat"
   while the latest order is still `shipped`, so the draft talks about it being on

@@ -580,9 +580,7 @@ already Python and it would avoid a new runtime.
 **What I chose.** Java 21 + Spring Boot 3.5 + Maven + SQLite, with static
 HTML/CSS/JS.
 
-**Why.** The role is a Java/Spring intern role, and Part C is the part of the
-assignment that maps onto the day job. A Python script would have been faster to
-write but would have demonstrated the wrong stack. The cost — a Maven install, a
+**Why.** The assignment allowed any language (and the Associate Software Engineer JD asks for strong fundamentals in a language like JavaScript/TypeScript, Python, Java, or Dart). Since **Java is my core language** (not Python or Node), building Part C in Java 21 + Spring Boot 3.5 plays to my actual strength. The cost — a Maven install, a
 JPA-vs-JdbcTemplate decision, and a hand-written CSV reader — is visible in the
 repo rather than hidden.
 
